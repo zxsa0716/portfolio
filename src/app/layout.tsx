@@ -1,35 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Geist_Mono, Newsreader } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import Providers from "@/components/Providers";
 
 // ── Latin type system ───────────────────────────────────────────────────────
-// next/font handles subsetting, preloading, and self-hosting automatically.
+// Self-hosted variable fonts (latin subset) in ./fonts, not next/font/google:
+// the Google Fonts fetch during `next build` failed intermittently and took a
+// production deploy down with it (2026.12). Same CSS variables as before.
+// Regenerate from fonts.googleapis.com/css2 (latin block) if a weight is added.
 
-const inter = Inter({
-  variable:  "--font-inter",
-  subsets:   ["latin"],
-  display:   "swap",
-  preload:   true,
-  weight:    ["400", "500", "600", "700"],
+const inter = localFont({
+  variable: "--font-inter",
+  display:  "swap",
+  preload:  true,
+  src: [{ path: "./fonts/Inter-normal.woff2", weight: "400 700", style: "normal" }],
 });
 
 // Academic-journal serif — used for section titles & display accents (EN).
-const newsreader = Newsreader({
-  variable:  "--font-serif-latin",
-  subsets:   ["latin"],
-  display:   "swap",
-  preload:   true,
-  weight:    ["300", "400", "500", "600"],
-  style:     ["normal", "italic"],
+const newsreader = localFont({
+  variable: "--font-serif-latin",
+  display:  "swap",
+  preload:  true,
+  src: [
+    { path: "./fonts/Newsreader-normal.woff2", weight: "300 600", style: "normal" },
+    { path: "./fonts/Newsreader-italic.woff2", weight: "300 600", style: "italic" },
+  ],
 });
 
-const geistMono = Geist_Mono({
-  variable:  "--font-geist-mono",
-  subsets:   ["latin"],
-  display:   "swap",
-  preload:   false, // secondary font — lazy is fine
+const geistMono = localFont({
+  variable: "--font-geist-mono",
+  display:  "swap",
+  preload:  false, // secondary font — lazy is fine
+  src: [{ path: "./fonts/GeistMono-normal.woff2", weight: "100 900", style: "normal" }],
 });
 
 // ── Korean type system (subset woff2, lazy — KO is a toggle) ─────────────────
