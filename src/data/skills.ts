@@ -269,9 +269,9 @@ export const researchProjects: ResearchProject[] = [
     title: "복합 재해에 따른 기후 리스크 평가 연구(2026)",
     titleEn: "Climate Risk Assessment under Compound Disasters (2026)",
     kind: "commissioned",
-    period: "2026.06 – 2026.12",
+    period: "2026.06 – 2027.01",   // 2026.06.16 – 2027.01.12
     funder: "기후에너지환경부 국립환경과학원",
-    funderEn: "National Institute of Environmental Research",
+    funderEn: "Ministry of Climate, Energy and Environment · National Institute of Environmental Research",
     role: "연구보조원",
     roleEn: "Research Assistant",
   },

@@ -4,14 +4,15 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLang, type Lang } from "@/lib/i18n";
 import ThemeToggle from "./ThemeToggle";
+import { CV_FILES } from "@/data/profile";
 
 const navItems = [
   { href: "#about",        id: "about",        en: "About",        ko: "소개" },
-  { href: "#research",     id: "research",     en: "Publications", ko: "논문·발표" },
+  { href: "#publications", id: "publications", en: "Publications", ko: "논문·발표" },
+  { href: "#experience",   id: "experience",   en: "Experience",   ko: "연구 경력" },
   { href: "#projects",     id: "projects",     en: "Projects",     ko: "프로젝트" },
-  { href: "#skills",       id: "skills",       en: "Skills",       ko: "역량·과제" },
-  { href: "#certificates", id: "certificates", en: "Credentials",  ko: "장학·자격" },
-  { href: "#contact",      id: "contact",      en: "Contact",      ko: "연락처" },
+  { href: "#honors",       id: "honors",       en: "Honors",       ko: "장학·수상" },
+  { href: "#skills",       id: "skills",       en: "Skills",       ko: "역량·자격" },
 ];
 
 // ── EN / KO segmented toggle ──────────────────────────────────────────────
@@ -123,7 +124,7 @@ export default function Navbar() {
       <div className="measure flex items-center justify-between py-3.5">
         {/* Wordmark */}
         <a
-          href="#hero"
+          href="#about"
           className="font-serif shrink-0"
           style={{ fontSize: "1.0625rem", fontWeight: 600, letterSpacing: "-0.02em", color: "var(--ink)" }}
         >
@@ -157,6 +158,15 @@ export default function Navbar() {
             );
           })}
 
+          <a
+            href={CV_FILES[lang]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[13px] font-semibold"
+            style={{ color: "var(--accent)" }}
+          >
+            CV
+          </a>
           <span className="h-4 w-px" style={{ background: "var(--rule)" }} />
           <ThemeToggle />
           <LangToggle />
@@ -215,6 +225,16 @@ export default function Navbar() {
                   {lang === "en" ? item.en : item.ko}
                 </a>
               ))}
+
+              <a
+                href={CV_FILES[lang]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2.5 text-sm font-semibold"
+                style={{ color: "var(--accent)", borderBottom: "1px solid var(--rule-faint)" }}
+              >
+                {t("Download CV", "이력서 내려받기")}
+              </a>
 
               <div className="flex items-center justify-between pt-4">
                 <span className="label">{t("Theme", "테마")}</span>

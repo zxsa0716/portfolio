@@ -1,31 +1,37 @@
 "use client";
 
-import Hero from "@/components/Hero";
-import About from "@/components/About/About";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills/Skills";
-import Research from "@/components/Research";
-import Certificates from "@/components/Certificates/Certificates";
-import Contact from "@/components/Contact/Contact";
 import Navbar from "@/components/ui/Navbar";
-import ScrollProgress from "@/components/ui/ScrollProgress";
+import Intro from "@/components/site/Intro";
+import Education from "@/components/site/Education";
+import Publications from "@/components/site/Publications";
+import Experience from "@/components/site/Experience";
+import Projects from "@/components/site/Projects";
+import Honors from "@/components/site/Honors";
+import Skills from "@/components/site/Skills";
+import Service from "@/components/site/Service";
+import Footer from "@/components/site/Footer";
 
+// The page is laid out as a CV: front matter, then the standard sections in
+// the order an academic reader looks for them.
 export default function Home() {
   return (
-    <main className="relative">
+    <>
       {/* Keyboard users land on the masthead first; this lets them pass it. */}
       <a href="#about" className="skip-link">
         Skip to content
       </a>
-      <ScrollProgress />
       <Navbar />
-      <Hero />
-      <About />
-      <Research />
-      <Projects />
-      <Skills />
-      <Certificates />
-      <Contact />
-    </main>
+      <main>
+        <Intro />
+        <Education />
+        <Publications />
+        <Experience />
+        <Projects />
+        <Honors />
+        <Skills />
+        <Service />
+      </main>
+      <Footer />
+    </>
   );
 }

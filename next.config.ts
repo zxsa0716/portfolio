@@ -55,6 +55,15 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  // ── Old CV filename ──────────────────────────────────────────────────
+  // The English CV was renamed to match the published name (Heedo Choi).
+  // Links already shared to the old file keep working.
+  async redirects() {
+    return [
+      { source: "/Huido_Choi_CV_EN.pdf", destination: "/Heedo_Choi_CV_EN.pdf", permanent: true },
+    ];
+  },
+
   // ── PoweredBy header removal ─────────────────────────────────────────
   poweredByHeader: false,
 };
