@@ -562,6 +562,19 @@ code, kbd, pre, .font-mono {
   .cv-tag-award   { color: var(--award);   background: var(--award-soft);   border-color: var(--award-line); }
   .cv-tag-accent  { color: var(--accent-deep); background: var(--accent-soft); border-color: var(--accent-line); }
 
+  /* ── Policy forum (COP) and award lines ────────────────────── */
+  .cv-forum {
+    margin-block: 0.4rem 0.2rem; padding: 0.85rem 1rem 0.9rem;
+    border-left: 2px solid var(--accent); background: var(--accent-soft);
+    border-radius: 0 4px 4px 0;
+  }
+  .cv-forum-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; color: var(--accent-deep);
+  }
+  .cv-forum-label .cv-muted { letter-spacing: 0; }
+  .cv-forum-title { margin-top: 0.3rem; font-size: 0.98rem; font-weight: 600; line-height: 1.5; color: var(--ink); }
+  .cv-entry-award { margin-top: 0.1rem; font-size: 0.875rem; line-height: 1.55; color: var(--award); }
+
   /* ── Table (funded projects) ───────────────────────────────── */
   .cv-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.875rem; }
   .cv-table th {

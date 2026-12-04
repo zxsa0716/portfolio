@@ -1,299 +1,184 @@
 /* ═══════════════════════════════════════════════════════
-   PROJECT DATA — Heedo Choi portfolio
-   SOURCE: CV, HTML project files, PDF award docs
-   Bilingual: EN default with KO fields.
+   SELECTED PROJECTS
+   Software and web systems built from the research. Written as CV entries:
+   what was built, how, and what was found. Bilingual, EN default.
+   Style rules (owner, 2026.12): no em dashes in visible text, no prize
+   money anywhere. Korean descriptions use 하였다체.
    ═══════════════════════════════════════════════════════ */
-
-export interface ProjectMetric {
-  label: string;
-  labelEn: string;
-  value: string;
-  valueEn?: string;
-  highlight?: boolean; // renders in accent color
-}
 
 export interface ProjectLinks {
   github?: string;
   demo?: string;
   paper?: string;
   video?: string;
-  doi?: string;
 }
 
 export interface Project {
   id: string;
   title: string;
   titleEn: string;
-  subtitle: string;
-  description: string;
-  descriptionEn: string;
-  longDescription: string;
-  longDescriptionEn: string;
-  tech: string[];
-  category: "research" | "development" | "ML" | "data";
-  metrics: ProjectMetric[];
-  links: ProjectLinks;
-  featured: boolean;
+  role?: string;
+  roleEn?: string;
+  /** Recognition, written as "Award, Competition, Organizer". */
   award?: string;
   awardEn?: string;
+  summary: string;
+  summaryEn: string;
+  details?: string;
+  detailsEn?: string;
+  tech: string[];
+  links: ProjectLinks;
   year: number;
 }
 
 export const projects: Project[] = [
-  /* ── Forest Science AI Competition — Grand Prize (MOFOM) ── */
   {
     id: "forest-mofom",
-    title: "다목적 산림경영 의사결정 지원 AI (MOFOM)",
-    titleEn: "Multi-objective Forest Management Decision-Support AI (MOFOM)",
-    subtitle: "1st Forest Science AI Competition — Grand Prize · Team Lead",
-    description:
-      "산주가 필지번호를 입력하면 위성으로 임분을 읽고 30년 생장을 예측해 6개 경영 시나리오의 가치를 견주어 산림경영을 데이터 기반으로 지원하는 AI 서비스. 제1회 산림과학 AI활용 경진대회 대상.",
-    descriptionEn:
-      "An AI service that reads stand condition from satellite for a given parcel, projects 30-year growth, and compares the value of six management scenarios to support data-driven forest management. Grand Prize at the 1st Forest Science AI Competition.",
-    longDescription:
-      "필지번호 하나로 위성 추정부터 산주 UI까지 잇는 A~E 5개 모듈을 병렬 실행하는 서비스입니다. (A) NASA GEDI 라이다 바이오매스(표본 11,026곳)를 라벨로 위성 광학·레이더·지형 25개 정보로 입목축적·탄소량을 예측(교차검증 R² 0.479, 90% 예측구간 포함률 0.916), (B) 30년 생장 예측, (C) 6개 경영 시나리오 NPV·파레토 경제성, (D) 시장·법령·배출권·산림탄소상쇄, (E) LLM은 계산 결과의 해석만 맡아 환각을 방지합니다. 총 234개 테스트로 검증했습니다. 팀 '산림의 국민' 팀장.",
-    longDescriptionEn:
-      "A service running five parallel modules (A–E) from satellite estimation to a landowner UI, driven by a single parcel number. (A) Standing-stock and carbon are predicted from 25 optical/radar/terrain inputs, labeled by NASA GEDI lidar biomass (11,026 samples; CV R² 0.479, 90% prediction-interval coverage 0.916); (B) 30-year growth projection; (C) NPV and Pareto economics across six management scenarios; (D) market, law, emission trading, and forest-carbon offset; (E) an LLM only interprets pre-computed results to prevent hallucination. Validated with 234 tests. Team lead, 'Forest of Citizens.'",
-    tech: ["Python", "Satellite Remote Sensing", "NASA GEDI", "Google Earth Engine", "LLM (interpretation)", "NPV / Pareto", "Vercel"],
-    category: "ML",
-    metrics: [
-      { label: "위성 바이오매스", labelEn: "Satellite biomass", value: "R² 0.479 · 90% PI 0.916", highlight: true },
-      { label: "경영 시나리오",   labelEn: "Scenarios",         value: "6개 NPV 비교", valueEn: "6 NPV scenarios", highlight: true },
-      { label: "처리 모듈",       labelEn: "Modules",           value: "5모듈 (A–E)", valueEn: "5 (A–E)" },
-      { label: "수상",            labelEn: "Award",             value: "대상 ₩2M", valueEn: "Grand Prize ₩2M", highlight: true },
-    ],
+    title: "MOFOM: 다목적 산림경영 의사결정 지원 AI",
+    titleEn: "MOFOM: Multi-objective Forest Management Decision-support AI",
+    role: "팀장",
+    roleEn: "Team lead",
+    award: "대상(AI서비스창출상), 제1회 산림과학 AI활용 경진대회, 국립산림과학원",
+    awardEn: "Grand Prize (AI Service Creation Award), 1st Forest Science AI Competition, National Institute of Forest Science",
+    summary:
+      "필지 번호를 입력하면 위성 자료로 임분 상태를 추정하고 30년 생장을 전망한 뒤, 여섯 가지 경영 시나리오의 경제성을 비교하여 산주의 경영 의사결정을 지원하는 서비스를 개발하였다.",
+    summaryEn:
+      "Developed a service that estimates stand condition from satellite data for a given land parcel, projects growth over 30 years, and compares the economic outcomes of six management scenarios to support landowners' decisions.",
+    details:
+      "서비스는 다섯 개 모듈로 구성하였다. 첫째, NASA GEDI 라이다 바이오매스 11,026개 지점을 학습 자료로 하여 광학·레이더·지형 변수 25종에서 입목축적과 탄소 저장량을 추정하였다(교차검증 R² 0.479, 90% 예측구간 포함률 0.916). 이어 30년 생장을 전망하고, 여섯 개 시나리오의 순현재가치와 파레토 최적해를 산출하였으며, 목재 시장·관련 법령·배출권·산림탄소상쇄 제도를 반영하였다. 대형언어모델은 계산된 결과를 해석하는 데에만 사용하여 근거 없는 응답을 차단하였고, 234개 테스트로 전체 흐름을 검증하였다.",
+    detailsEn:
+      "The service comprises five modules. Standing stock and carbon are estimated from 25 optical, radar and terrain variables, trained on 11,026 NASA GEDI lidar biomass footprints (cross-validated R² 0.479; 90% prediction-interval coverage 0.916). Growth is then projected over 30 years, net present value and Pareto-optimal options are computed for six scenarios, and timber markets, regulations, emissions trading and the forest carbon offset scheme are taken into account. A large language model is used only to interpret computed results, which prevents unsupported answers; the pipeline is covered by 234 tests.",
+    tech: ["Python", "Google Earth Engine", "NASA GEDI", "Satellite remote sensing", "NPV and Pareto analysis", "LLM", "Vercel"],
     links: {
-      github: "https://github.com/jwn6174-crypto/forest-ai-agent",
       demo: "https://mofom-ai.vercel.app",
+      github: "https://github.com/jwn6174-crypto/forest-ai-agent",
       paper: "/materials/산림AI경진대회_수상작.pdf",
     },
-    featured: true,
-    award: "제1회 산림과학 AI활용 경진대회 대상 (상금 200만원)",
-    awardEn: "1st Forest Science AI Competition — Grand Prize (₩2M)",
     year: 2026,
   },
-
-  /* ── Soop Starter — Forest Public-Data & AI Startup Competition ── */
   {
     id: "soop-starter",
-    title: "숲 스타터 — 청년 산촌 진입 의사결정 지원",
-    titleEn: "Soop Starter — Young Foresters' Rural-Settlement Decision Support",
-    subtitle: "Forest Public-Data & AI Startup Competition — Excellence Award · Team Lead",
-    description:
-      "자연어 한 문장을 입력하면 AI가 27개 결정변수를 추출해 11개 모듈을 병렬 실행하고 14초 안에 마을·임산물·자본·정부지원을 아우르는 통합 의사결정을 제시하는 서비스. 산림청 창업경진대회 우수상.",
-    descriptionEn:
-      "From a single natural-language sentence, the AI extracts 27 decision variables, runs 11 parallel modules, and returns an integrated decision (village, forest products, capital, government support) within 14 seconds. Excellence Award at the KFS startup competition.",
-    longDescription:
-      "산림청·임업진흥원·기상청·국토부의 공공데이터 25종 이상을 행정코드·기상격자로 결합하여 전국 466개 공식 산촌 전수를 분석합니다. 청년의 몇 주짜리 조사를 14초로 단축(병렬 응답 10.3초)하며, 임산물 적합도 R² 0.580, 추천 P@5 0.857, 소득 예측 오차 -22.3%p, 정책 답변 출처 일치 100%(환각 0%)를 달성했습니다. 정책 문서 13종을 7,992개 조각으로 인덱싱해 답변에 원문 출처를 강제합니다. 라이브 데모·전체 코드(MIT) 공개. 팀 '숲스타터' 팀장.",
-    longDescriptionEn:
-      "Combines 25+ public datasets from the Korea Forest Service, KOFPI, KMA, and MOLIT via administrative codes and weather grids to analyze all 466 official mountain villages nationwide. It compresses weeks of research into 14 seconds (10.3 s parallel response), achieving forest-product suitability R² 0.580, recommendation P@5 0.857, income-forecast error −22.3%p, and 100% policy-answer citation match (0% hallucination). 13 policy documents are indexed into 7,992 chunks, enforcing source citation on every answer. Live demo and full code (MIT) are public. Team lead, 'Soop Starter.'",
-    tech: ["Python", "Streamlit", "LLM (RAG)", "Public-Data OpenAPI", "Parallel modules", "Semantic + keyword search"],
-    category: "ML",
-    metrics: [
-      { label: "의사결정 시간", labelEn: "Decision time",        value: "1주~1개월 → 14초", valueEn: "weeks → 14s", highlight: true },
-      { label: "분석 대상",     labelEn: "Coverage",             value: "전국 466개 산촌", valueEn: "466 villages", highlight: true },
-      { label: "공공데이터",    labelEn: "Public datasets",      value: "4기관 25종+", valueEn: "25+ / 4 agencies" },
-      { label: "정책 출처일치", labelEn: "Citation match",       value: "100% (환각 0%)", valueEn: "100% (0% hallu.)", highlight: true },
-    ],
+    title: "숲 스타터: 청년 임업인의 산촌 정착 의사결정 지원 시스템",
+    titleEn: "Soop Starter: Decision Support for Young Foresters Settling in Mountain Villages",
+    role: "팀장",
+    roleEn: "Team lead",
+    award: "우수상(한국등산·트레킹지원센터 이사장상), 2026 산림 공공데이터·AI 활용 창업경진대회, 산림청",
+    awardEn: "Excellence Award (Korea Hiking and Trekking Support Center Chairman's Award), 2026 Forest Public Data and AI Startup Competition, Korea Forest Service",
+    summary:
+      "자연어 질문 한 문장에서 27개 의사결정 변수를 추출하고 11개 분석 모듈을 병렬로 실행하여, 정착할 마을과 재배 임산물, 필요 자본, 정부 지원 사업을 14초 안에 통합하여 제시하는 시스템을 개발하였다.",
+    summaryEn:
+      "Developed a system that extracts 27 decision variables from a single natural-language question and runs 11 analysis modules in parallel, returning an integrated recommendation on village, forest products, capital and government support within 14 seconds.",
+    details:
+      "산림청·한국임업진흥원·기상청·국토교통부의 공공데이터 25종 이상을 행정구역 코드와 기상 격자로 결합하여 전국 466개 산촌을 모두 분석하였다. 임산물 적합도 예측 R² 0.580, 추천 정확도 P@5 0.857, 소득 예측 오차 −22.3%p를 얻었다. 정책 문서 13종을 7,992개 단위로 색인하고 모든 답변에 원문 출처를 제시하도록 설계하여 출처 일치율 100%를 확인하였으며, 데모와 전체 코드를 MIT 라이선스로 공개하였다.",
+    detailsEn:
+      "More than 25 public datasets from the Korea Forest Service, the Korea Forestry Promotion Institute, the Korea Meteorological Administration and the Ministry of Land, Infrastructure and Transport were linked through administrative codes and weather grids to cover all 466 designated mountain villages. Forest-product suitability reached R² 0.580, recommendation precision P@5 0.857, and income-forecast error −22.3 percentage points. Thirteen policy documents were indexed into 7,992 passages and every answer cites its source, with a 100% source match. The demo and full code are released under the MIT license.",
+    tech: ["Python", "Streamlit", "Retrieval-augmented generation", "Public data APIs", "Parallel modules"],
     links: {
-      github: "https://github.com/zxsa0716/soop-starter",
       demo: "https://soop-starter.streamlit.app",
+      github: "https://github.com/zxsa0716/soop-starter",
       paper: "/materials/숲스타터_수상작.pdf",
     },
-    featured: true,
-    award: "2026 산림 공공데이터·AI 창업경진대회 우수상",
-    awardEn: "2026 Forest Public-Data & AI Startup Competition — Excellence Award",
     year: 2026,
   },
-
-  /* ── AX Contest — satellite GHG disclosure verification ── */
   {
     id: "ax-ghg-verification",
-    title: "위성 영상 기반 온실가스 공시 4중 검증",
-    titleEn: "Quadruple Verification of GHG Disclosure via Satellite Imagery",
-    subtitle: "2026 MCEE AX Idea Competition — Excellence Award (₩3M)",
-    description:
-      "기업이 공시하는 온실가스 배출량을 위성 영상 기반으로 4중 교차검증하는 MRV 아이디어. 2026 기후에너지환경부 AX 아이디어 경진대회 우수상.",
-    descriptionEn:
-      "An MRV concept that cross-verifies corporate greenhouse-gas disclosures four ways using satellite imagery. Excellence Award at the 2026 MCEE AX Idea Competition.",
-    longDescription:
-      "기업 온실가스 공시의 신뢰성을 높이기 위해 위성 영상을 활용한 4중 검증 체계를 제안했습니다. 한전KDN·한국남동발전이 주관한 2026 기후에너지환경부 AX 아이디어 경진대회에서 우수상(상금 300만원)을 수상했습니다.",
-    longDescriptionEn:
-      "A four-layer satellite-imagery verification scheme to raise the reliability of corporate GHG disclosures. Excellence Award (₩3M) at the 2026 MCEE AX Idea Competition, hosted by KEPCO KDN and KOEN.",
-    tech: ["Satellite Remote Sensing", "Google Earth Engine", "MRV", "GHG disclosure", "Python"],
-    category: "data",
-    metrics: [
-      { label: "검증 체계", labelEn: "Verification", value: "위성 4중 검증", valueEn: "4-layer satellite", highlight: true },
-      { label: "주최",      labelEn: "Host",         value: "기후에너지환경부", valueEn: "MCEE" },
-      { label: "수상",      labelEn: "Award",        value: "우수상 ₩3M", valueEn: "Excellence ₩3M", highlight: true },
-    ],
+    title: "위성 관측 기반 기업 온실가스 공시 검증 체계",
+    titleEn: "Verifying Corporate Greenhouse-gas Disclosures with Satellite Observations",
+    award: "우수상, 2026 AX 아이디어 경진대회, 기후에너지환경부(한전KDN·한국남동발전 주관)",
+    awardEn: "Excellence Award, 2026 AX Idea Competition, Ministry of Climate, Energy and Environment (hosted by KEPCO KDN and Korea South-East Power)",
+    summary:
+      "기업이 공시하는 온실가스 배출량을 법정 배출량 보고, 기업의 ESG 자체 보고, Sentinel-5P 위성 관측, ODIAC 하향식 CO₂ 추정치라는 네 가지 독립 자료로 교차 검증하는 체계를 설계하였다.",
+    summaryEn:
+      "Designed a framework that cross-checks corporate greenhouse-gas disclosures against four independent sources: statutory emission reports, companies' own ESG reports, Sentinel-5P satellite observations and ODIAC top-down CO₂ estimates.",
+    details:
+      "코스피 상장 23개 기업의 115개 기업·연도 자료를 대상으로 자료 간 불일치 유형을 분석하고, 2028년 시행 예정인 KSSB 지속가능성 의무공시에 적용할 수 있는 검증 절차를 제안하였다. 분석 코드와 자료 명세, 분석 과정의 의사결정 기록을 공개하였다.",
+    detailsEn:
+      "Discrepancy patterns were analysed across 115 company-year records for 23 KOSPI-listed firms, and a verification procedure was proposed for the mandatory KSSB sustainability disclosures scheduled for 2028. The analysis code, data specifications and decision log are public.",
+    tech: ["Python", "Google Earth Engine", "Sentinel-5P", "ODIAC", "MRV"],
     links: {
       github: "https://github.com/zxsa0716/AX_Contest",
       paper: "/materials/AX경진대회_수상작.pdf",
     },
-    featured: false,
-    award: "2026 AX 아이디어 경진대회 우수상 (상금 300만원)",
-    awardEn: "2026 AX Idea Competition — Excellence Award (₩3M)",
     year: 2026,
   },
-
-  /* ── CINA — Climate Issue-Network Analysis ── */
   {
     id: "cina",
-    title: "CINA — 기후 이슈 네트워크 분석",
-    titleEn: "CINA — Climate Issue-Network Analysis",
-    subtitle: "LLM → Graph → LLM pipeline for climate-negotiation intelligence",
-    description:
-      "UNFCCC·COP 기후협상 인텔리전스를 위한 LLM→그래프→LLM 3단 파이프라인. COP30 벨렘 적응지표 결과로 사후 검증한 연구 프레임워크.",
-    descriptionEn:
-      "An end-to-end LLM → Graph → LLM pipeline for climate-negotiation intelligence, retrospectively validated on the COP30 Belém adaptation-indicators outcome.",
-    longDescription:
-      "3단 파이프라인으로 구성됩니다. (1단계) 다중 LLM으로 각국·연합의 입장(stance)을 추출, (2단계) 관계형 그래프 어텐션(R-GAT)과 Leiden 커뮤니티 탐지로 이슈 네트워크를 구조화, (3단계) 그래프에 근거한 협상 브리핑을 생성합니다. Task A Spearman ρ 0.658, Task C P@3 1.00, Cross-LLM 신뢰도 α 0.93, 225개 문서 manifest로 검증했으며, 6페이지 인터랙티브 웹으로 공개했습니다.",
-    longDescriptionEn:
-      "A three-stage pipeline: (1) multi-LLM stance extraction across countries and coalitions; (2) issue-network structuring with relational graph attention (R-GAT) and Leiden community detection; (3) graph-grounded negotiation briefings. Validated with Task A Spearman ρ 0.658, Task C P@3 1.00, cross-LLM reliability α 0.93, and a 225-document manifest, released as a 6-page interactive web program.",
-    tech: ["Python", "PyTorch", "R-GAT", "Leiden community detection", "Multi-LLM", "Graph analysis"],
-    category: "research",
-    metrics: [
-      { label: "Task A Spearman ρ", labelEn: "Task A Spearman ρ", value: "0.658", highlight: true },
-      { label: "Task C P@3",        labelEn: "Task C P@3",        value: "1.00",  highlight: true },
-      { label: "Cross-LLM α",       labelEn: "Cross-LLM α",       value: "0.93" },
-      { label: "코퍼스",            labelEn: "Corpus",            value: "225 docs" },
-    ],
+    title: "CINA: 기후협상 이슈 네트워크 분석",
+    titleEn: "CINA: Climate Issue-Network Analysis",
+    summary:
+      "기후변화협약(UNFCCC) 협상 문서에서 국가와 협상그룹의 입장을 추출하고 이슈 간 관계를 그래프로 구조화하여 협상 동향을 분석하는 대형언어모델·그래프 결합 분석 체계를 개발하였으며, COP30 벨렝 회의의 적응 지표 합의 결과로 사후 검증하였다.",
+    summaryEn:
+      "Developed an analysis pipeline that combines large language models and graph learning to extract the positions of parties and negotiating groups from UNFCCC documents and to structure the relations between issues, validated retrospectively against the adaptation-indicator outcome of COP30 in Belém.",
+    details:
+      "분석은 세 단계로 이루어진다. 다수의 대형언어모델로 국가와 협상그룹의 입장을 추출하고, 관계형 그래프 어텐션(R-GAT)과 Leiden 군집 탐지로 이슈 네트워크를 구조화한 뒤, 그래프에 근거한 협상 브리핑을 생성하였다. 225개 문서를 대상으로 순위 상관(Spearman ρ) 0.658, 상위 3개 정확도(P@3) 1.00, 모델 간 일치도(α) 0.93을 얻었으며, 결과를 대화형 웹 페이지로 공개하였다.",
+    detailsEn:
+      "The pipeline has three stages: stance extraction with several large language models, issue-network construction with relational graph attention (R-GAT) and Leiden community detection, and graph-grounded negotiation briefings. On a corpus of 225 documents it reached a Spearman ρ of 0.658, a precision at three of 1.00 and a cross-model agreement α of 0.93. The results are published as an interactive website.",
+    tech: ["Python", "PyTorch", "R-GAT", "Leiden community detection", "Large language models"],
     links: {
-      github: "https://github.com/zxsa0716/cina",
       demo: "https://zxsa0716.github.io/cina/web/index.html",
+      github: "https://github.com/zxsa0716/cina",
     },
-    featured: true,
     year: 2025,
   },
-
-  /* ── 2. GAT-LSTM vulnerability prediction ── */
   {
     id: "gat-lstm-vulnerability",
-    title: "서울시 읍·면·동 기후변화 취약성 예측",
-    titleEn: "Seoul Climate Vulnerability Prediction (GAT-LSTM)",
-    subtitle: "GAT-LSTM Spatiotemporal Model — 2100 SSP Scenarios",
-    description:
-      "기후·위성·사회·인구 다차원 데이터 융합 GAT-LSTM 모델로 서울시 467개 읍면동 취약성을 2100년까지 예측. 환경부 2025 환경데이터 공모전 우수상.",
-    descriptionEn:
-      "A GAT-LSTM model fusing climate, satellite, social and demographic data to predict vulnerability for 467 Seoul administrative dongs through 2100. Excellence Award at the 2025 Environmental Data Contest.",
-    longDescription:
-      "MKPRISMv21 기후 데이터, SSP 시나리오(SSP1~SSP5), 인구통계, NASA 원격탐사(NDVI/EVI/LST)를 통합한 GAT-LSTM 시공간 모델입니다. 서울시 467개 읍면동 단위 고해상도 취약성 지도를 생성하며 2100년까지 장기 예측과 시나리오별 비교를 지원합니다. 11개 관련 법령 기반 정책 활용방안을 도출했습니다. 2025 환경데이터 활용 및 분석 공모전 우수상(국립공원공단이사장상, 상금 250만원).",
-    longDescriptionEn:
-      "A GAT-LSTM spatiotemporal model integrating MKPRISMv21 climate data, SSP scenarios (SSP1–SSP5), demographics, and NASA remote sensing (NDVI/EVI/LST). It generates high-resolution vulnerability maps for 467 Seoul administrative dongs, supporting long-term projection to 2100 and scenario comparison, with policy applications grounded in 11 related laws. Excellence Award (Korea National Park Service Chairman's Award, ₩2.5M) at the 2025 Environmental Data Utilization & Analysis Contest.",
-    tech: [
-      "Python", "GAT (Graph Attention Network)", "LSTM", "PCA",
-      "MKPRISMv21", "NASA LP DAAC (Earthdata)", "SSP Scenarios (1~5)",
-      "NDVI / EVI / LST", "GIS",
-    ],
-    category: "ML",
-    metrics: [
-      { label: "분석 단위",    labelEn: "Units",       value: "467 동", valueEn: "467 dongs",       highlight: true },
-      { label: "예측 기간",    labelEn: "Horizon",     value: "~2100" },
-      { label: "시나리오",     labelEn: "Scenarios",   value: "SSP1–SSP5" },
-      { label: "관련 법령",    labelEn: "Laws",        value: "11" },
-      { label: "수상",         labelEn: "Award",       value: "우수상 ₩2.5M", valueEn: "Excellence ₩2.5M", highlight: true },
-    ],
+    title: "GAT-LSTM 기반 서울시 행정동 기후변화 취약성 예측",
+    titleEn: "Projecting Climate Vulnerability of Seoul's Administrative Dongs with GAT-LSTM",
+    award: "우수상(국립공원공단이사장상), 2025 환경데이터 활용 및 분석 공모전, 환경부·한국환경공단",
+    awardEn: "Excellence Award (Korea National Park Service Chairman's Award), 2025 Environmental Data Utilization and Analysis Contest, Ministry of Environment and Korea Environment Corporation",
+    summary:
+      "기후·위성·인구·사회 자료를 결합한 GAT-LSTM 시공간 모형으로 서울시 467개 행정동의 기후변화 취약성을 SSP 시나리오별로 2100년까지 예측하였다.",
+    summaryEn:
+      "Projected the climate-change vulnerability of Seoul's 467 administrative dongs to 2100 under SSP scenarios with a spatiotemporal GAT-LSTM model that combines climate, satellite, demographic and social data.",
+    details:
+      "MK-PRISM v2.1 기후 자료, SSP1~SSP5 시나리오, 인구 통계, NASA 위성 지표(NDVI·EVI·지표면온도)를 통합하였다. 행정동 단위 취약성 지도를 시나리오별로 비교하고, 관련 법령 11건을 근거로 정책 활용 방안을 제시하였다.",
+    detailsEn:
+      "The model integrates MK-PRISM v2.1 climate data, SSP1 to SSP5 scenarios, demographic statistics and NASA satellite indicators (NDVI, EVI and land surface temperature). Dong-level vulnerability maps were compared across scenarios, and policy applications were derived from eleven relevant statutes.",
+    tech: ["Python", "Graph attention network", "LSTM", "PCA", "MK-PRISM", "NASA Earthdata", "GIS"],
     links: {
       paper: "/materials/환경데이터공모전_수상작.pdf",
       video: "https://www.youtube.com/watch?v=jxCs3xLc0wY",
     },
-    featured: true,
-    award: "2025 환경데이터 공모전 우수상 (상금 250만원)",
-    awardEn: "2025 Environmental Data Contest — Excellence Award (₩2.5M)",
     year: 2025,
   },
-
-  /* ── 4. Commercial risk platform ── */
   {
     id: "commercial-risk-platform",
     title: "서울시 상권 위험도 분석 통합 플랫폼",
-    titleEn: "Seoul Commercial District Risk Platform",
-    subtitle: "Full-Stack Web Platform — Real-Time Risk Monitoring",
-    description:
-      "정책 시뮬레이션·알림 모니터링·경제 파급효과·업종별 리스크·인터랙티브 맵 5개 모듈로 구성된 서울시 상권 위험도 분석 플랫폼. Netlify 배포.",
-    descriptionEn:
-      "A Seoul commercial-district risk platform with five modules: policy simulation, alert monitoring, economic ripple analysis, sector risk profiles, and interactive maps. Deployed on Netlify.",
-    longDescription:
-      "빅데이터 기반 서울시 상권 위험도를 실시간으로 모니터링하고 정책 효과를 시뮬레이션하는 통합 플랫폼입니다. 정책 시뮬레이션·위험도 알림 모니터링·Sankey 다이어그램 기반 경제 파급효과 분석·업종별 리스크 프로파일·지역별 인터랙티브 맵의 5개 분석 모듈로 구성됩니다.",
-    longDescriptionEn:
-      "An integrated platform that monitors Seoul commercial-district risk in real time and simulates policy effects using big data. It comprises five analytical modules: policy simulation, risk alert monitoring, Sankey-diagram economic ripple analysis, sector-level risk profiles, and a region-level interactive map.",
-    tech: ["HTML5", "CSS3", "JavaScript", "Sankey Diagram", "Interactive Maps", "Netlify"],
-    category: "development",
-    metrics: [
-      { label: "분석 모듈",     labelEn: "Modules",    value: "5",            highlight: true },
-      { label: "모니터링 상권", labelEn: "Districts",  value: "25" },
-      { label: "배포",          labelEn: "Deploy",     value: "Netlify Live", highlight: true },
-      { label: "시각화",        labelEn: "Viz",        value: "Sankey" },
-    ],
+    titleEn: "Seoul Commercial District Risk Analysis Platform",
+    summary:
+      "서울시 상권의 위험도를 진단하고 정책 효과를 모의하는 웹 플랫폼을 개발하였다. 정책 시뮬레이션, 위험도 모니터링, 산업 연관 파급효과 분석, 업종별 위험 진단, 지역별 지도의 다섯 개 모듈로 구성하였다.",
+    summaryEn:
+      "Developed a web platform that diagnoses risk in Seoul's commercial districts and simulates policy effects, organised into five modules: policy simulation, risk monitoring, economic ripple analysis, sector risk profiles and regional maps.",
+    tech: ["JavaScript", "Sankey diagrams", "Interactive maps", "Netlify"],
     links: { demo: "https://seoul-commercial-district-risk.netlify.app" },
-    featured: true,
     year: 2025,
   },
-
-  /* ── 5. Youth safety map ── */
   {
     id: "youth-safety-map",
-    title: "서울시 청년 1인가구 생활안전망 통합 시스템",
-    titleEn: "Seoul Youth Single-Household Safety-Net System",
-    subtitle: "React Full-Stack — 25-District AI Recommendation",
-    description:
-      "서울시 25개 자치구 청년 1인가구 생활안전망 종합 점수 분석 및 AI 개인화 추천. React.js 기반 6개 뷰 풀스택 플랫폼.",
-    descriptionEn:
-      "Composite safety-net scoring and AI-personalized recommendations for young single-person households across Seoul's 25 districts. A React full-stack platform with six views.",
-    longDescription:
-      "관악구 종합 점수 1위(76점), 1인가구 136,255명 등 실제 데이터 기반 분석 플랫폼입니다. 메인 대시보드·3D 홀로그램·정책 시뮬레이션·AI 추천 엔진·CSV 분석·통합 플랫폼 6개 뷰를 제공하며, 안전성·편의성·경제성·커뮤니티 4축 레이더 차트로 자치구별 상세 분석이 가능합니다. TypeScript + Tailwind CSS + Recharts로 구현했습니다.",
-    longDescriptionEn:
-      "A data-driven platform (Gwanak-gu ranked first with 76 points; 136,255 single-person households). It offers six views — main dashboard, 3D hologram, policy simulation, AI recommendation engine, CSV analysis, and integrated platform — with per-district radar charts across four axes (safety, convenience, affordability, community). Built with TypeScript, Tailwind CSS, and Recharts.",
-    tech: ["React.js", "TypeScript", "Recharts", "Tailwind CSS", "Radar Chart", "Netlify"],
-    category: "development",
-    metrics: [
-      { label: "1위 자치구",   labelEn: "Top district", value: "관악 76점", valueEn: "Gwanak · 76 pts",  highlight: true },
-      { label: "분석 자치구",  labelEn: "Districts",    value: "25" },
-      { label: "1인가구 수",   labelEn: "Households",   value: "136,255" },
-      { label: "분석 뷰",      labelEn: "Views",        value: "6" },
-    ],
+    title: "서울시 청년 1인가구 생활안전망 분석 플랫폼",
+    titleEn: "Safety-net Analysis Platform for Young Single-person Households in Seoul",
+    summary:
+      "서울시 25개 자치구의 청년 1인가구 생활안전망을 안전성·편의성·경제성·공동체의 네 축으로 평가하고, 이용자의 조건에 맞는 자치구를 추천하는 웹 플랫폼을 개발하였다.",
+    summaryEn:
+      "Developed a web platform that assesses the safety net for young single-person households in Seoul's 25 districts along four axes (safety, convenience, affordability and community) and recommends districts that match a user's circumstances.",
+    details:
+      "1인가구 136,255명에 대한 자료를 바탕으로 자치구별 종합 점수를 산출하였으며(관악구 76점으로 1위), 대시보드·정책 시뮬레이션·추천·자료 분석 등 여섯 개 화면을 React와 TypeScript로 구현하였다.",
+    detailsEn:
+      "Composite scores were computed for each district from data on 136,255 single-person households (Gwanak-gu ranked first with 76 points). Six views, including a dashboard, policy simulation, recommendation and data analysis, were implemented in React and TypeScript.",
+    tech: ["React", "TypeScript", "Recharts", "Tailwind CSS", "Netlify"],
     links: { demo: "https://seoul-youth-platform.netlify.app" },
-    featured: true,
     year: 2025,
   },
-
-  /* ── 6. Vulnerability web map ── */
   {
     id: "vulnerability-map",
-    title: "서울시 기후변화 취약성 지도 분석 시스템",
-    titleEn: "Seoul Climate Vulnerability Web Map",
-    subtitle: "Web GIS — Leaflet.js + D3.js + Chart.js",
-    description:
-      "서울시 자치구별 기후변화 취약성을 인터랙티브 지도로 시각화하는 풀스택 Web GIS. Leaflet·D3·Chart.js 3종 라이브러리 복합 구현.",
-    descriptionEn:
-      "A full-stack Web GIS visualizing Seoul's district-level climate vulnerability on an interactive map, combining three libraries — Leaflet, D3, and Chart.js.",
-    longDescription:
-      "Leaflet.js로 GeoJSON 공간 데이터를 인터랙티브 지도에 렌더링하고, D3.js로 고급 데이터 시각화, Chart.js로 통계 차트를 구현했습니다. 자치구 클릭 시 기후변화 취약성 지수와 세부 지표를 팝업으로 제공하며, 서울시 25개 자치구 전체를 색상 단계 지도(choropleth)로 표현합니다.",
-    longDescriptionEn:
-      "Leaflet.js renders GeoJSON spatial data on an interactive map, D3.js powers advanced visualizations, and Chart.js draws statistical charts. Clicking a district reveals its climate-vulnerability index and detailed indicators in a popup, with all 25 districts shown as a choropleth.",
-    tech: ["HTML5", "CSS3", "JavaScript", "Leaflet.js", "D3.js", "Chart.js", "GeoJSON"],
-    category: "data",
-    metrics: [
-      { label: "시각화 라이브러리", labelEn: "Libraries", value: "3종", valueEn: "3 libs" },
-      { label: "분석 자치구",       labelEn: "Districts", value: "25" },
-      { label: "지도 유형",         labelEn: "Map type",  value: "Choropleth" },
-    ],
+    title: "서울시 기후변화 취약성 웹 지도",
+    titleEn: "Web Map of Climate-change Vulnerability in Seoul",
+    summary:
+      "서울시 25개 자치구의 기후변화 취약성 지수와 세부 지표를 단계구분도로 시각화하는 웹 지도를 개발하였다. 자치구를 선택하면 지표별 값을 확인할 수 있으며, Leaflet·D3.js·Chart.js로 구현하였다.",
+    summaryEn:
+      "Developed a web map that shows the climate-change vulnerability index and its component indicators for Seoul's 25 districts as a choropleth; selecting a district reveals its indicator values. Built with Leaflet, D3.js and Chart.js.",
+    tech: ["JavaScript", "Leaflet", "D3.js", "Chart.js", "GeoJSON"],
     links: { demo: "https://zxsa0716.github.io/vulnerability_seoul/seoul_vulnerability_dashboard.html" },
-    featured: false,
     year: 2025,
   },
 ];
-
-/* ── Derived helpers ── */
-export const featuredProjects  = projects.filter((p) => p.featured);
-export const projectsByCategory = (cat: Project["category"] | "all") =>
-  cat === "all" ? projects : projects.filter((p) => p.category === cat);
-
-export const CATEGORY_META = {
-  all:         { label: "전체",        labelEn: "All",        count: projects.length },
-  ML:          { label: "AI · ML",     labelEn: "AI · ML",    count: projects.filter((p) => p.category === "ML").length },
-  research:    { label: "연구 · 논문", labelEn: "Research",   count: projects.filter((p) => p.category === "research").length },
-  development: { label: "웹 개발",     labelEn: "Web Dev",    count: projects.filter((p) => p.category === "development").length },
-  data:        { label: "데이터 분석", labelEn: "Data",       count: projects.filter((p) => p.category === "data").length },
-} as const;

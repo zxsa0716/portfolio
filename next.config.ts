@@ -37,13 +37,8 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      // Long-cache for static assets (Next.js _next/static is hashed)
-      {
-        source: "/_next/static/(.*)",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
+      // _next/static: Next.js and Vercel already serve hashed assets as
+      // immutable; a custom Cache-Control here triggers a build warning.
       // PDF served from /public — reasonable cache
       {
         source: "/(.*)\\.pdf",

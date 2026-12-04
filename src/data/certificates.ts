@@ -134,7 +134,7 @@ export const activityCerts: ActivityCert[] = [
   {
     id: "climate-leadership",
     name: "기후변화 영리더십 아카데미 11기",
-    nameEn: "Climate Change Young Leadership Academy — Cohort 11",
+    nameEn: "Climate Change Young Leadership Academy, Cohort 11",
     date: "2024.06.04",
     issuer: "재단법인 기후변화센터",
     issuerEn: "Climate Change Center",
@@ -188,180 +188,144 @@ export const activityCerts: ActivityCert[] = [
 
 export interface Award {
   id: string;
-  title: string;
-  titleEn: string;
-  competition: string;
-  competitionEn: string;
+  date: string;
+  /** Award name, e.g. "대상(AI서비스창출상)". */
   rank: string;
   rankEn: string;
-  date: string;
+  competition: string;
+  competitionEn: string;
   organizer: string;
   organizerEn: string;
-  prize?: string;
-  prizeEn?: string;
-  paper?: string;
-  paperEn?: string;
+  /** The awarded work. Prize money is deliberately not recorded (owner, 2026.12). */
+  work?: string;
+  workEn?: string;
 }
 
 export const awards: Award[] = [
   {
     id: "forest-ai-competition",
-    title: "제1회 산림과학 AI활용 경진대회 대상 (AI서비스창출상)",
-    titleEn: "Grand Prize (AI Service Creation Award) — 1st Forest Science AI Competition",
-    competition: "제1회 산림과학 AI활용 경진대회 (현안해결·서비스 창출 부문)",
-    competitionEn: "1st Forest Science AI Utilization Competition (Problem-solving & Service Creation)",
-    rank: "대상 (AI서비스창출상)",
-    rankEn: "Grand Prize (AI Service Creation Award)",
     date: "2026.07",
+    rank: "대상(AI서비스창출상)",
+    rankEn: "Grand Prize (AI Service Creation Award)",
+    competition: "제1회 산림과학 AI활용 경진대회, 현안해결·서비스 창출 부문",
+    competitionEn: "1st Forest Science AI Competition, Problem-solving and Service Creation Track",
     organizer: "국립산림과학원",
-    organizerEn: "National Institute of Forest Science (NIFoS)",
-    prize: "상금 200만원",
-    prizeEn: "₩2M prize",
-    paper: "다목적 산림경영 의사결정 지원 AI — 위성으로 임분을 읽고 30년 생장·6개 경영 시나리오를 견주어 산주의 의사결정을 지원하는 서비스 (팀 '산림의 국민', 팀장)",
-    paperEn:
-      "Multi-objective forest management decision-support AI — reads stand condition from satellite, projects 30-year growth and compares 6 management scenarios to support landowner decisions (Team lead)",
+    organizerEn: "National Institute of Forest Science",
+    work: "다목적 산림경영 의사결정 지원 AI(MOFOM) 개발, 팀장",
+    workEn: "MOFOM, a multi-objective forest management decision-support AI (team lead)",
   },
   {
     id: "forest-startup-competition",
-    title: "2026 산림 공공데이터·AI 활용 창업경진대회 우수상 (한국등산·트레킹지원센터 이사장상)",
-    titleEn: "Excellence Award — 2026 Forest Public-Data & AI Startup Competition",
-    competition: "2026 산림 공공데이터·AI 활용 창업경진대회 (제품·서비스 개발 부문)",
-    competitionEn: "2026 Forest Public Data & AI Startup Competition (Product & Service Development)",
-    rank: "우수상 (한국등산·트레킹지원센터 이사장상)",
-    rankEn: "Excellence Award (Korea Hiking & Trekking Support Center Chairman's Award)",
     date: "2026.07",
+    rank: "우수상(한국등산·트레킹지원센터 이사장상)",
+    rankEn: "Excellence Award (Korea Hiking and Trekking Support Center Chairman's Award)",
+    competition: "2026 산림 공공데이터·AI 활용 창업경진대회, 제품·서비스 개발 부문",
+    competitionEn: "2026 Forest Public Data and AI Startup Competition, Product and Service Development Track",
     organizer: "산림청",
     organizerEn: "Korea Forest Service",
-    paper: "숲 스타터(Soop Starter) — 자연어 한 줄로 14초 만에 청년 임업인의 산촌 진입(마을·임산물·자본·정부지원) 통합 의사결정을 지원하는 서비스 (팀장)",
-    paperEn:
-      "Soop Starter — a system that guides young foresters' rural-village settlement (village · forest products · capital · government support) from a single natural-language sentence in 14 seconds (Team lead)",
+    work: "청년 임업인 산촌 정착 의사결정 지원 시스템 「숲 스타터」 개발, 팀장",
+    workEn: "Soop Starter, a decision-support system for young foresters settling in mountain villages (team lead)",
   },
   {
     id: "ax-idea-competition",
-    title: "2026 기후에너지환경부 AX 아이디어 경진대회 우수상",
-    titleEn: "Excellence Award — 2026 MCEE AX Idea Competition",
-    competition: "2026 기후에너지환경부 AX 아이디어 경진대회 (한전KDN·한국남동발전)",
-    competitionEn: "2026 MCEE AX Idea Competition (KEPCO KDN · KOEN)",
+    date: "2026.07",
     rank: "우수상",
     rankEn: "Excellence Award",
-    date: "2026.07",
+    competition: "2026 AX 아이디어 경진대회(한전KDN·한국남동발전 주관)",
+    competitionEn: "2026 AX Idea Competition (hosted by KEPCO KDN and Korea South-East Power)",
     organizer: "기후에너지환경부",
     organizerEn: "Ministry of Climate, Energy and Environment",
-    prize: "상금 300만원",
-    prizeEn: "₩3M prize",
-    paper: "위성 영상을 활용한 온실가스 공시 4중 검증",
-    paperEn: "Quadruple verification of greenhouse-gas disclosure using satellite imagery",
-  },
-  {
-    id: "env-data-competition",
-    title: "2025 환경데이터 활용 및 분석 공모전 우수상",
-    titleEn: "Excellence Award — 2025 Environmental Data Utilization & Analysis Contest",
-    competition: "2025 환경데이터 활용 및 분석 공모전 (직접분석 부문)",
-    competitionEn: "2025 Environmental Data Utilization & Analysis Contest (Direct Analysis)",
-    rank: "우수상 (국립공원공단이사장상)",
-    rankEn: "Excellence Award (KNPS Chairman's Award)",
-    date: "2025.11",
-    organizer: "환경부 주최, 한국환경공단 주관",
-    organizerEn: "Ministry of Environment · Korea Environment Corporation",
-    prize: "상금 250만원",
-    prizeEn: "₩2.5M prize",
-    paper:
-      "기후 시나리오를 활용한 GAT-LSTM을 통한 기후 취약성 예측: 서울시 읍면동 대상으로",
-    paperEn:
-      "Climate vulnerability prediction using GAT-LSTM with climate scenarios: Seoul administrative dongs",
+    work: "위성 관측 기반 기업 온실가스 공시 검증 체계",
+    workEn: "A satellite-based verification framework for corporate greenhouse-gas disclosures",
   },
   {
     id: "climate-poster-best",
-    title: "한국기후변화학회 최우수포스터논문상",
-    titleEn: "Best Poster Paper Award — KSCCR",
-    competition: "한국기후변화학회 2025년 상반기학술대회",
-    competitionEn: "KSCCR 2025 Spring Conference",
+    date: "2025.12",
     rank: "최우수포스터논문상",
     rankEn: "Best Poster Paper Award",
-    date: "2025.12",
-    organizer: "사단법인 한국기후변화학회",
+    competition: "한국기후변화학회 2025년 상반기 학술대회",
+    competitionEn: "KSCCR 2025 Spring Conference",
+    organizer: "한국기후변화학회",
     organizerEn: "Korean Society of Climate Change Research",
-    paper: "시공간 그래프 신경망(GCN)을 활용한 서울시의 도시열섬 리스크 평가",
-    paperEn: "Urban heat island risk assessment of Seoul using spatiotemporal GCN",
+    work: "시공간 그래프 신경망(GCN)을 활용한 서울시의 도시열섬 리스크 평가, 제1저자",
+    workEn: "Urban heat island risk assessment of Seoul using spatiotemporal graph convolutional networks (first author)",
   },
   {
     id: "climate-grad-award",
-    title: "한국기후변화학회 우수대학원생지원프로그램 입상",
-    titleEn: "Prize — KSCCR Outstanding Graduate Student Program",
-    competition: "한국기후변화학회 2025년 하반기학술대회 우수대학원생지원프로그램",
-    competitionEn: "KSCCR 2025 Fall Conference · Outstanding Graduate Student Program",
+    date: "2025.12",
     rank: "입상",
     rankEn: "Prize Winner",
-    date: "2025.12",
-    organizer: "사단법인 한국기후변화학회",
+    competition: "한국기후변화학회 2025년 하반기 학술대회 우수대학원생지원프로그램",
+    competitionEn: "KSCCR 2025 Fall Conference, Outstanding Graduate Student Program",
+    organizer: "한국기후변화학회",
     organizerEn: "Korean Society of Climate Change Research",
-    paper:
-      "기후정의를 위한 설명가능 인공지능(XAI): GAT와 AR6프레임워크 기반 서울시 시공간 열 리스크 평가",
-    paperEn:
-      "Explainable AI (XAI) for climate justice: GAT- and AR6 framework-based spatiotemporal heat risk assessment of Seoul",
-  },
-  {
-    id: "climate-oral-best",
-    title: "한국기후변화학회 최우수발표논문상",
-    titleEn: "Best Presentation Paper Award — KSCCR",
-    competition: "한국기후변화학회 2025년 춘계학술대회",
-    competitionEn: "KSCCR 2025 Spring Conference",
-    rank: "최우수발표논문상 (2저자)",
-    rankEn: "Best Presentation Paper Award (2nd author)",
-    date: "2025.06",
-    organizer: "사단법인 한국기후변화학회",
-    organizerEn: "Korean Society of Climate Change Research",
-    paper:
-      "기후불평등·홍수리스크 완화를 위한 적응의 비용 및 효과 평가: 서울시 자치구를 대상으로",
-    paperEn:
-      "Cost and effectiveness evaluation of adaptation for mitigating climate inequality and flood risk: districts of Seoul",
+    work: "기후정의를 위한 설명가능 인공지능(XAI): GAT와 AR6 프레임워크 기반 서울시 시공간 열 리스크 평가, 제1저자",
+    workEn: "Explainable AI for climate justice: GAT- and AR6 framework-based spatiotemporal heat risk assessment of Seoul (first author)",
   },
   {
     id: "climate-biz-idea",
-    title: "기후변화대응 비즈니스 아이디어 공모전 장려상",
-    titleEn: "Encouragement Award — Climate Change Response Business Idea Contest",
-    competition: "2025학년도 국민대학교 기후변화대응 비즈니스 아이디어 공모전",
-    competitionEn: "2025 Kookmin University Climate Change Response Business Idea Contest",
+    date: "2025.12",
     rank: "장려상",
     rankEn: "Encouragement Award",
-    date: "2025.12",
+    competition: "2025학년도 국민대학교 기후변화대응 비즈니스 아이디어 공모전",
+    competitionEn: "2025 Kookmin University Climate Change Response Business Idea Contest",
     organizer: "인문사회융합인재양성사업 환경컨소시엄사업단",
     organizerEn: "HUSS Environmental Consortium",
-    paper: "기후적응플랫폼 PCAR 금융상품",
-    paperEn: "PCAR: a climate-adaptation platform financial product",
+    work: "기후적응 플랫폼 기반 금융상품 PCAR",
+    workEn: "PCAR, a financial product built on a climate-adaptation platform",
   },
   {
     id: "kookmin-convergence",
-    title: "국민대학교 연계·융합전공 이수 수기 공모전 우수상",
-    titleEn: "Excellence Award — Kookmin University Interdisciplinary Major Essay Contest",
-    competition: "2025학년도 연계·융합전공 이수 수기 공모전",
-    competitionEn: "2025 Kookmin University Interdisciplinary Major Essay Contest",
+    date: "2025.12",
     rank: "우수상",
     rankEn: "Excellence Award",
-    date: "2025.12",
+    competition: "2025학년도 연계·융합전공 이수 수기 공모전",
+    competitionEn: "2025 Kookmin University Interdisciplinary Major Essay Contest",
     organizer: "국민대학교 미래융합대학",
-    organizerEn: "Kookmin University College of Future Convergence",
-    paper: "기후빅데이터를 배우고",
-    paperEn: "\"Learning Climate Big Data\" (essay)",
+    organizerEn: "College of Future Convergence, Kookmin University",
+    work: "수기 「기후빅데이터를 배우고」",
+    workEn: "Essay, \u201cLearning Climate Big Data\u201d",
+  },
+  {
+    id: "env-data-competition",
+    date: "2025.11",
+    rank: "우수상(국립공원공단이사장상)",
+    rankEn: "Excellence Award (Korea National Park Service Chairman's Award)",
+    competition: "2025 환경데이터 활용 및 분석 공모전, 직접분석 부문",
+    competitionEn: "2025 Environmental Data Utilization and Analysis Contest, Direct Analysis Track",
+    organizer: "환경부·한국환경공단",
+    organizerEn: "Ministry of Environment and Korea Environment Corporation",
+    work: "기후 시나리오를 활용한 GAT-LSTM 기반 기후 취약성 예측: 서울시 행정동을 대상으로",
+    workEn: "Climate vulnerability prediction with GAT-LSTM under climate scenarios for Seoul's administrative dongs",
+  },
+  {
+    id: "climate-oral-best",
+    date: "2025.06",
+    rank: "최우수발표논문상",
+    rankEn: "Best Presentation Paper Award",
+    competition: "한국기후변화학회 2025년 상반기 학술대회",
+    competitionEn: "KSCCR 2025 Spring Conference",
+    organizer: "한국기후변화학회",
+    organizerEn: "Korean Society of Climate Change Research",
+    work: "기후불평등·홍수리스크 완화를 위한 적응의 비용 및 효과 평가: 서울시 자치구를 대상으로, 제2저자",
+    workEn: "Cost and effectiveness of adaptation for mitigating climate inequality and flood risk in Seoul's districts (second author)",
   },
   {
     id: "usavers-award",
-    title: "대학생 기후활동가 우수상 (U-SAVERS)",
-    titleEn: "Outstanding University Climate Activist Award (U-SAVERS)",
-    competition: "U-SAVERS 대학생 기후활동가 4기",
-    competitionEn: "U-SAVERS University Climate Activists, 4th cohort",
+    date: "2024.11",
     rank: "우수상",
     rankEn: "Outstanding Activist Award",
-    date: "2024.11",
+    competition: "U-SAVERS 대학생 기후활동가 4기",
+    competitionEn: "U-SAVERS University Climate Activists, 4th cohort",
     organizer: "재단법인 기후변화센터",
     organizerEn: "Climate Change Center",
   },
 ];
 
 // ── Research fellowships & scholarships ──────────────────────────────────
-// The Forest Pioneer fellowship is a competitive, multi-year research grant
-// (5 graduate researchers nationwide), not a tuition award — kept separate
-// from the university scholarships below.
+// The Forest Pioneer fellowship is a competitive, multi-year research
+// fellowship (five graduate researchers nationwide), kept apart from the
+// university scholarships. Stipend amounts are deliberately not shown.
 
 export interface Scholarship {
   id: string;
@@ -370,12 +334,8 @@ export interface Scholarship {
   organizer: string;
   organizerEn: string;
   period: string;
-  amount?: string;
-  amountEn?: string;
   note?: string;
   noteEn?: string;
-  /** Nationally competitive selection — rendered with emphasis. */
-  competitive?: boolean;
   link?: string;
 }
 
@@ -383,18 +343,14 @@ export const scholarships: Scholarship[] = [
   {
     id: "forest-pioneer-5th",
     title: "제5기 산림 Pioneer 육성 장학생",
-    titleEn: "Forest Pioneer Research Fellow (5th cohort)",
-    organizer: "정인욱학술장학재단 (삼표그룹) · 한국산림과학회 심사",
-    organizerEn:
-      "Chung In-wook Academic Scholarship Foundation (Sampyo Group) · reviewed by the Korean Society of Forest Science",
+    titleEn: "Forest Pioneer Research Fellow, 5th cohort",
+    organizer: "정인욱학술장학재단",
+    organizerEn: "Chung In-wook Academic Scholarship Foundation",
     period: "2026 – 2028",
-    amount: "월 100만원 × 최대 24개월 (최대 2,400만원)",
-    amountEn: "₩1M / month for up to 24 months (up to ₩24M)",
     note:
-      "산림·임업 현장에 곧바로 적용할 수 있는 실질기술 연구자를 지원하는 연구장학. 전국 석·박사 연구자 중 5명 선발(총 1억 2,000만원), 서류·면접 심사. 2026.08.25 여수 수여식.",
+      "산림·임업 현장에 적용 가능한 실질기술을 연구하는 석·박사 연구자를 지원하는 연구장학으로, 한국산림과학회의 서류·면접 심사를 거쳐 전국에서 5명을 선발하였다.",
     noteEn:
-      "A research fellowship for graduate researchers developing forest and forestry technology that can be applied directly in the field. Five researchers selected nationwide (₩120M in total) through document and interview review; awarded 25 August 2026 in Yeosu.",
-    competitive: true,
+      "A research fellowship for graduate researchers developing technologies for direct use in forestry; five fellows are selected nationwide through document and interview review by the Korean Society of Forest Science.",
     link: "https://chunginwookfoundation.org/",
   },
   {
@@ -407,8 +363,8 @@ export const scholarships: Scholarship[] = [
   },
   {
     id: "top-student",
-    title: "수석장학금 (등록금 70%)",
-    titleEn: "Top Student Scholarship (70% of tuition)",
+    title: "수석장학금",
+    titleEn: "Top Student Scholarship",
     organizer: "국민대학교",
     organizerEn: "Kookmin University",
     period: "2024 – 2025",

@@ -68,7 +68,7 @@ export interface Presentation {
   date: string;               // YYYY.MM
   venue: string;
   venueEn: string;
-  scope: "international" | "domestic";
+  scope: "international" | "domestic" | "forum";   // forum = policy forum (e.g. UNFCCC COP side event)
   format: "oral" | "poster" | "talk";   // talk = side-event / invited presentation
   award?: string;
   awardEn?: string;
@@ -198,7 +198,7 @@ export const presentations: Presentation[] = [
       "UNFCCC COP31 Korea Pavilion side event “Nature Climate Solutions: Enhancing Carbon Sinks and Climate Adaptation through Forest Restoration”, Antalya, Türkiye",
     venueEn:
       "UNFCCC COP31 Korea Pavilion side event “Nature Climate Solutions: Enhancing Carbon Sinks and Climate Adaptation through Forest Restoration”, Antalya, Türkiye",
-    scope: "international",
+    scope: "forum",
     format: "talk",
     paper: "/materials/COP31_부대행사_발표.pdf",
   },

@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     template: "%s | Heedo Choi",
   },
   description:
-    "Heedo Choi — M.S. student at CLIM Lab, Kookmin University. " +
+    "Heedo Choi, M.S. student at CLIM Lab, Kookmin University. " +
     "Climate risk assessment with explainable graph neural networks (GAT·GCN·XAI). " +
     "First-author paper in Urban Climate (IF 6.9). 14 funded research projects, 8 certifications.",
   keywords: [
@@ -94,7 +94,7 @@ export const metadata: Metadata = {
     url:         SITE_URL,
     locale:      "en_US",
     alternateLocale: "ko_KR",
-    siteName:    "Heedo Choi — Portfolio",
+    siteName:    "Heedo Choi",
     images: [
       {
         url:    "/og.png",
@@ -102,7 +102,7 @@ export const metadata: Metadata = {
         height: 630,
         type:   "image/png",
         alt:
-          "Heedo Choi (최희도) — M.S., Climate Technology Convergence, Kookmin University. " +
+          "Heedo Choi (최희도), M.S. student, Climate Technology Convergence, Kookmin University. " +
           "First-author in Urban Climate (IF 6.9), 14 funded projects, Forest Pioneer research fellow, 4 competition awards.",
       },
     ],

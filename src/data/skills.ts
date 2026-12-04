@@ -144,7 +144,7 @@ export const researchProjects: ResearchProject[] = [
   {
     id: "forest-model",
     title: "인공지능과 기후기술·정책 융합 기반 산림 통합평가모형 개발 및 국제화 기반 연구",
-    titleEn: "AI and Climate Technology–Policy Integrated Forest Assessment Model and Internationalization Research",
+    titleEn: "Integrated Forest Assessment Model Combining AI with Climate Technology and Policy, and Its Internationalization",
     kind: "rnd",
     period: "2025.05 – 2026.02",
     funder: "과학기술정보통신부 우수신진연구",

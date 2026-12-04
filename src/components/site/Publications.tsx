@@ -51,7 +51,7 @@ function ArticleItem({ a, n }: { a: (typeof articles)[number]; n: number }) {
 
 function PresentationItem({ p, n }: { p: Presentation; n: number }) {
   const { lang, t } = useLang();
-  const intl = p.scope === "international";
+  const intl = p.scope !== "domestic";   // presented in English
   const names = lang === "en" || intl ? p.authorsEn : p.authors;
   const me = lang === "en" || intl ? ME.en : ME.ko;
   const title = lang === "en" ? p.titleEn : p.title;
@@ -83,10 +83,39 @@ function PresentationItem({ p, n }: { p: Presentation; n: number }) {
   );
 }
 
+// A policy forum is a different kind of output from a conference paper, so it
+// sits in its own block: same citation form, set off by a thin accent rule
+// and the meeting's name, without the colour of an award.
+function ForumItem({ p }: { p: Presentation }) {
+  const { lang, t } = useLang();
+  const [y, m] = p.date.split(".");
+  const when =
+    lang === "en"
+      ? `${new Date(Number(y), Number(m) - 1).toLocaleString("en", { month: "long" })} ${y}`
+      : `${y}.${m}`;
+  return (
+    <div className="cv-forum">
+      <p className="cv-forum-label">
+        UNFCCC COP31 <span className="cv-muted">· {t("Antalya, Türkiye", "튀르키예 안탈리아")} · {when}</span>
+      </p>
+      <p className="cv-forum-title">{p.titleEn}</p>
+      <p className="cv-entry-sub">
+        <Authors names={p.authorsEn} me={ME.en} />{" "}
+        {t(
+          "Presentation at the Korea Pavilion side event “Nature Climate Solutions: Enhancing Carbon Sinks and Climate Adaptation through Forest Restoration”, organised by the Forest Carbon Graduate School, Kookmin University.",
+          "한국홍보관 부대행사 “Nature Climate Solutions: Enhancing Carbon Sinks and Climate Adaptation through Forest Restoration” 발표(국민대학교 탄소흡수원 특성화대학원 주관).",
+        )}{" "}
+        <BracketLinks links={[{ label: t("Slides", "발표자료"), href: p.paper }]} />
+      </p>
+    </div>
+  );
+}
+
 export default function Publications() {
   const { t } = useLang();
   const intl = presentations.filter((p) => p.scope === "international");
   const dom = presentations.filter((p) => p.scope === "domestic");
+  const forum = presentations.filter((p) => p.scope === "forum");
 
   return (
     <Section id="publications" title={t("Publications", "논문 및 학술발표")}>
@@ -96,6 +125,15 @@ export default function Publications() {
           <ArticleItem key={a.id} a={a} n={i + 1} />
         ))}
       </ol>
+
+      {forum.length > 0 && (
+        <>
+          <SubHeading>{t("International policy forum", "국제 정책회의 발표")}</SubHeading>
+          {forum.map((p) => (
+            <ForumItem key={p.id} p={p} />
+          ))}
+        </>
+      )}
 
       <SubHeading>{t("Conference presentations", "학술발표")}</SubHeading>
       <p className="cv-group">{t("International", "국제학술대회")}</p>

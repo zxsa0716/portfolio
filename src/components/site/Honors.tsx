@@ -17,7 +17,6 @@ export default function Honors() {
             <span className="cv-muted">, {en ? s.organizerEn : s.organizer}</span>
           </p>
           {s.note && <p className="cv-entry-sub">{en ? s.noteEn : s.note}</p>}
-          {s.amount && <p className="cv-entry-sub">{en ? s.amountEn : s.amount}</p>}
         </Entry>
       ))}
 
@@ -27,15 +26,10 @@ export default function Honors() {
           <p className="cv-entry-title">
             {en ? a.rankEn : a.rank}
             <span className="cv-muted">
-              , {en ? a.competitionEn : a.competition} — {en ? a.organizerEn : a.organizer}
+              , {en ? a.competitionEn : a.competition}, {en ? a.organizerEn : a.organizer}
             </span>
           </p>
-          {(a.paper || a.prize) && (
-            <p className="cv-entry-sub">
-              {en ? a.paperEn : a.paper}
-              {a.prize && <span className="cv-muted"> · {en ? a.prizeEn : a.prize}</span>}
-            </p>
-          )}
+          {a.work && <p className="cv-entry-sub">{en ? a.workEn : a.work}</p>}
         </Entry>
       ))}
     </Section>
