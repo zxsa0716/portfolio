@@ -49,6 +49,7 @@ export const LAST_UPDATED = { en: "December 2026", ko: "2026년 12월" };
 export const news: { date: string; text: Bilingual }[] = [
   { date: "2026.12", text: { en: "Presented five posters at AGU26 in San Francisco: one as first author on the CRAFT forest model (GC41K-0414) and four as co-author.", ko: "AGU26(미국 샌프란시스코)에서 포스터 5편 발표. CRAFT 산림 모형 1저자 발표(GC41K-0414) 1편, 공동저자 발표 4편." } },
   { date: "2026.12", text: { en: "Gave an oral and a poster presentation as first author at the KSCC International Conference 2026, ICC Jeju.", ko: "KSCC International Conference 2026(제주 ICC)에서 1저자 구두 발표와 포스터 발표." } },
+  { date: "2026.11", text: { en: "Filed a Korean patent application on an AI method for climate risk assessment (No. 10-2026-0226049) as co-inventor.", ko: "기후 리스크 평가 인공지능 방법에 관한 특허 출원(제10-2026-0226049호, 공동 발명자)." } },
   { date: "2026.11", text: { en: "Presented research on science-based forest restoration at a Korea Pavilion side event of UNFCCC COP31 in Antalya, Türkiye.", ko: "UNFCCC COP31(튀르키예 안탈리아) 한국홍보관 부대행사에서 과학 기반 산림 복원 연구 발표." } },
   { date: "2026.08", text: { en: "Selected as a Forest Pioneer Research Fellow (5th cohort), one of five graduate researchers nationwide.", ko: "제5기 산림 Pioneer 육성 장학생 선발(전국 석·박사 연구자 5명)." } },
   { date: "2026.08", text: { en: "Gave my first international oral presentation, on the CRAFT forest model, at SFEM 2026 in Daegu.", ko: "SFEM 2026(대구)에서 CRAFT 산림 모형 국제학회 구두 발표." } },

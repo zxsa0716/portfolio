@@ -59,6 +59,51 @@ export const articles: Article[] = [
   },
 ];
 
+// ── Patents ──────────────────────────────────────────────────────────────
+// Bibliographic data only, from the filing receipt (출원번호통지서). The filing
+// itself is not published: it carries inventors' personal data, and the
+// application is not yet laid open. Inventors are listed in filing order.
+export interface Patent {
+  id: string;
+  title: string;              // 발명의 국문명칭
+  titleEn: string;            // 발명의 영문명칭, as filed (sentence case)
+  inventors: string[];        // 국문
+  inventorsEn: string[];      // APA-style initials, consistent with publications
+  applicationNo: string;
+  filed: string;              // YYYY.MM.DD
+  country: string;
+  countryEn: string;
+  applicant: string;
+  applicantEn: string;
+  status: string;
+  statusEn: string;
+  summary: string;
+  summaryEn: string;
+}
+
+export const patents: Patent[] = [
+  {
+    id: "kr-10-2026-0226049",
+    title: "기후 리스크 평가 방법 및 시스템, 기후 리스크 평가를 위한 인공지능 모델의 학습 방법",
+    titleEn:
+      "Method and system for climate risk assessment, and method for training artificial intelligence models for climate risk assessment",
+    inventors: ["임철희", "최희도", "박지수"],
+    inventorsEn: ["Lim, C.-H.", "Choi, H.", "Park, J. S."],
+    applicationNo: "10-2026-0226049",
+    filed: "2026.11.12",
+    country: "대한민국 특허 출원",
+    countryEn: "Korean Patent Application",
+    applicant: "국민대학교산학협력단",
+    applicantEn: "Kookmin University Industry-Academic Cooperation Foundation",
+    status: "출원(심사청구)",
+    statusEn: "Pending (examination requested)",
+    summary:
+      "위해·노출·민감도·적응능력의 구성 성분별 시공간 그래프 어텐션 표현과 성분 간 상호작용 가중치를 이용하여 단위 지역별 기후 리스크 점수를 산출하는 방법과 그 학습 방법",
+    summaryEn:
+      "Computes area-level climate risk scores from spatiotemporal graph-attention representations of hazard, exposure, sensitivity and adaptive capacity combined through learned interaction weights, together with the method for training the model",
+  },
+];
+
 export interface Presentation {
   id: string;
   title: string;              // original-language title

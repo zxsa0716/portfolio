@@ -2,7 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { useLang } from "@/lib/i18n";
-import { articles, presentations, ME, type Presentation } from "@/data/research";
+import { articles, presentations, patents, ME, type Presentation, type Patent } from "@/data/research";
 import { Section, SubHeading, Authors, BracketLinks, Tag } from "./primitives";
 
 function useCopy(text: string) {
@@ -83,6 +83,32 @@ function PresentationItem({ p, n }: { p: Presentation; n: number }) {
   );
 }
 
+// Patents are numbered on their own ([P1]) as a CV does, and cite the filing
+// by application number; the status makes clear it is an application.
+function PatentItem({ pt, n }: { pt: Patent; n: number }) {
+  const { lang, t } = useLang();
+  const en = lang === "en";
+  const [y, m, d] = pt.filed.split(".");
+  const filed = en
+    ? `filed ${Number(d)} ${new Date(Number(y), Number(m) - 1).toLocaleString("en", { month: "long" })} ${y}`
+    : `${y}.${m}.${d} 출원`;
+  return (
+    <li className="cv-ref">
+      <span className="cv-refnum">[P{n}]</span>
+      <Authors names={en ? pt.inventorsEn : pt.inventors} me={en ? ME.en : ME.ko} /> ({y}).{" "}
+      <span className="cv-title">{en ? pt.titleEn : pt.title}</span>.{" "}
+      {en ? (
+        <em>{pt.countryEn} No. {pt.applicationNo}</em>
+      ) : (
+        <em>{pt.country} 제{pt.applicationNo}호</em>
+      )}
+      , {filed}. {t("Applicant", "출원인")}: {en ? pt.applicantEn : pt.applicant}.{" "}
+      <Tag tone="accent">{en ? pt.statusEn : pt.status}</Tag>
+      <span className="cv-note">{en ? pt.summaryEn : pt.summary}.</span>
+    </li>
+  );
+}
+
 // A policy forum is a different kind of output from a conference paper, so it
 // sits in its own block: same citation form, set off by a thin accent rule
 // and the meeting's name, without the colour of an award.
@@ -125,6 +151,17 @@ export default function Publications() {
           <ArticleItem key={a.id} a={a} n={i + 1} />
         ))}
       </ol>
+
+      {patents.length > 0 && (
+        <>
+          <SubHeading>{t("Patents", "특허")}</SubHeading>
+          <ol className="cv-reflist">
+            {patents.map((pt, i) => (
+              <PatentItem key={pt.id} pt={pt} n={i + 1} />
+            ))}
+          </ol>
+        </>
+      )}
 
       {forum.length > 0 && (
         <>
