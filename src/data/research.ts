@@ -95,8 +95,8 @@ export const patents: Patent[] = [
     countryEn: "Korean Patent Application",
     applicant: "국민대학교산학협력단",
     applicantEn: "Kookmin University Industry-Academic Cooperation Foundation",
-    status: "출원(심사청구)",
-    statusEn: "Pending (examination requested)",
+    status: "출원",
+    statusEn: "Filed",
     summary:
       "위해·노출·민감도·적응능력의 구성 성분별 시공간 그래프 어텐션 표현과 성분 간 상호작용 가중치를 이용하여 단위 지역별 기후 리스크 점수를 산출하는 방법과 그 학습 방법",
     summaryEn:
